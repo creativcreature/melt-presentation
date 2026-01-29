@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>MELT | AI Strategy Dashboard</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- GSAP -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollToPlugin.min.js"></script>
+  
+  <style>
+    /* =============================================
+       MELT V2 STYLE SYSTEM - MOBILE FIRST
+    ============================================= */
+    
+    :root {
+      --cream: #f5f2ed;
+      --cream-dark: #eae5dc;
+      --navy: #1a1f35;
+      --navy-light: #2d3555;
+      --black: #0d0d0d;
+      --gray: #6b7280;
+      --gray-light: #9ca3af;
+      --white: #ffffff;
+      --accent: #c9a227;
+      --accent-dark: #a88520;
+      --red: #dc2626;
+      --green: #16a34a;
+      --blue: #2563eb;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html {
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    /* Typography - Mobile First */
+    h1, h2, h3, .headline {
+      font-family: 'Bebas Neue', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      line-height: 0.95;
+      color: var(--navy);
+    }
+    
+    h1 { font-size: clamp(2.5rem, 12vw, 12rem); }
+    h2 { font-size: clamp(1.8rem, 7vw, 6rem); }
+    h3 { font-size: clamp(1.2rem, 4vw, 2.5rem); }
+    
+    p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--gray);
+    }
+    
+    /* =============================================
+       NAVIGATION - Mobile Optimized
+    ============================================= */
+    
+    .nav {
+      position: fixed;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .nav-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--navy);
+      opacity: 0.2;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-dot.active {
+      opacity: 1;
+      background: var(--accent);
+      transform: scale(1.2);
+    }
+    
+    /* Logo */
+    .logo {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      z-index: 1000;
+    }
+    
+    .logo img {
+      height: 40px;
+      width: auto;
+      filter: brightness(0) invert(1);
+    }
+    
+    /* =============================================
+       SECTIONS - Mobile First
+    ============================================= */
+    
+    section {
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px 20px;
+      overflow: hidden;
+    }
+    
+    .section-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    
+    .section-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gray-light);
+      margin-bottom: 15px;
+    }
+    
+    /* =============================================
+       HERO
+    ============================================= */
+    
+    #hero {
+      background: var(--navy);
+      color: var(--cream);
+      text-align: center;
+      padding: 40px 20px;
+    }
+    
+    #hero h1 {
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+    
+    #hero .tagline {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray-light);
+      margin-bottom: 30px;
+      max-width: 300px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    #hero .core-belief {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--accent);
+      max-width: 280px;
+      margin: 0 auto 40px;
+      line-height: 1.5;
+    }
+    
+    #hero .scroll-prompt {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gray-light);
+      animation: bounce 2s infinite;
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+    
+    /* =============================================
+       QUOTE
+    ============================================= */
+    
+    #quote {
+      background: var(--cream);
+      text-align: center;
+      padding: 40px 25px;
+    }
+    
+    #quote blockquote {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.5rem, 5vw, 4rem);
+      line-height: 1.15;
+      color: var(--navy);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    #quote .attribution {
+      margin-top: 25px;
+      font-size: 0.75rem;
+      color: var(--gray);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    
+    /* =============================================
+       OVERVIEW
+    ============================================= */
+    
+    #overview {
+      background: var(--cream-dark);
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 30px;
+    }
+    
+    .stat-card {
+      background: var(--white);
+      padding: 25px 15px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    .stat-card .number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--navy);
+      line-height: 1;
+    }
+    
+    .stat-card .label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gray);
+      margin-top: 8px;
+    }
+    
+    /* =============================================
+       WEBSITES - Mobile Optimized
+    ============================================= */
+    
+    #websites {
+      background: var(--white);
+      padding: 40px 15px;
+    }
+    
+    .site-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 20px;
+    }
+    
+    .site-tab {
+      padding: 10px 15px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gray);
+      cursor: pointer;
+      background: var(--cream);
+      border: none;
+      transition: all 0.3s ease;
+      flex: 1;
+      min-width: 70px;
+      text-align: center;
+    }
+    
+    .site-tab.active {
+      color: var(--white);
+      background: var(--navy);
+    }
+    
+    /* Site preview - iframe always visible */
+    .site-preview {
+      width: 100%;
+      height: 55vh;
+      border: 1px solid var(--cream-dark);
+      background: var(--white);
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .site-preview iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    
+    /* Open external link button */
+    .site-external-link {
+      display: block;
+      text-align: center;
+      padding: 10px;
+      background: var(--navy);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    
+    /* =============================================
+       DEMOS - With Modals
+    ============================================= */
+    
+    #demos {
+      background: var(--cream);
+    }
+    
+    .demo-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 30px;
+    }
+    
+    .demo-card {
+      background: var(--white);
+      padding: 25px 20px;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+    
+    .demo-card:active {
+      transform: scale(0.98);
+    }
+    
+    .demo-card.recommended {
+      border-color: var(--accent);
+    }
+    
+    .demo-card.recommended::before {
+      content: '★ RECOMMENDED';
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      letter-spacing: 0.08em;
+    }
+    
+    .demo-card .card-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 10px;
+    }
+    
+    .demo-card .card-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--cream-dark);
+      line-height: 1;
+    }
+    
+    .demo-card h3 {
+      font-size: 1.3rem;
+      margin: 0;
+    }
+    
+    .demo-card .card-desc {
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+    
+    .demo-card .tap-hint {
+      font-size: 0.65rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    
+    /* =============================================
+       MODAL
+    ============================================= */
+    
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    
+    .modal-overlay.active {
+      display: flex;
+    }
+    
+    .modal {
+      background: var(--white);
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+    }
+    
+    .modal-header {
+      background: var(--navy);
+      color: var(--cream);
+      padding: 25px 20px;
+      position: sticky;
+      top: 0;
+    }
+    
+    .modal-header h3 {
+      color: var(--cream);
+      font-size: 1.8rem;
+      margin-bottom: 5px;
+    }
+    
+    .modal-header .subtitle {
+      font-size: 0.75rem;
+      color: var(--gray-light);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: var(--cream);
+      font-size: 1.8rem;
+      cursor: pointer;
+      padding: 10px 15px;
+      border-radius: 4px;
+      min-width: 44px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      -webkit-tap-highlight-color: rgba(255,255,255,0.2);
+    }
+    
+    .modal-close:active {
+      background: rgba(255,255,255,0.2);
+    }
+    
+    .modal-body {
+      padding: 25px 20px;
+    }
+    
+    .modal-section {
+      margin-bottom: 25px;
+    }
+    
+    .modal-section h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .modal-section h4 .icon {
+      font-size: 1.4rem;
+    }
+    
+    .modal-section ul {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .modal-section li {
+      padding: 8px 0;
+      padding-left: 20px;
+      position: relative;
+      font-size: 0.85rem;
+      color: var(--gray);
+      border-bottom: 1px solid var(--cream);
+    }
+    
+    .modal-section li:last-child {
+      border-bottom: none;
+    }
+    
+    .modal-section li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+    
+    .modal-section .highlight {
+      background: var(--cream);
+      padding: 15px;
+      font-size: 0.85rem;
+      border-left: 3px solid var(--accent);
+    }
+    
+    .modal-footer {
+      padding: 20px;
+      background: var(--cream);
+      display: flex;
+      gap: 10px;
+    }
+    
+    .modal-footer .risk-badge {
+      padding: 8px 15px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    
+    .modal-footer .risk-badge.low { background: #dcfce7; color: var(--green); }
+    .modal-footer .risk-badge.medium { background: #fef3c7; color: var(--accent-dark); }
+    .modal-footer .risk-badge.high { background: #fee2e2; color: var(--red); }
+    
+    /* =============================================
+       AI TOOLKIT
+    ============================================= */
+    
+    #toolkit {
+      background: var(--navy);
+      color: var(--cream);
+    }
+    
+    #toolkit h2 {
+      color: var(--cream);
+    }
+    
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 30px;
+    }
+    
+    .tool-card {
+      background: rgba(255,255,255,0.05);
+      padding: 20px 15px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .tool-card .name {
+      font-weight: 600;
+      color: var(--white);
+      font-size: 0.85rem;
+      margin-bottom: 5px;
+    }
+    
+    .tool-card .price {
+      font-size: 0.75rem;
+      color: var(--accent);
+    }
+    
+    .budget-box {
+      margin-top: 30px;
+      text-align: center;
+      padding: 30px 20px;
+      border: 2px solid var(--accent);
+    }
+    
+    .budget-box .amount {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+    
+    .budget-box .period {
+      color: var(--gray-light);
+      margin-top: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-size: 0.7rem;
+    }
+    
+    /* =============================================
+       BRAINSTORM - Interactive AI Section
+    ============================================= */
+    
+    #brainstorm {
+      background: var(--cream-dark);
+    }
+    
+    .brainstorm-container {
+      margin-top: 30px;
+    }
+    
+    .brainstorm-input-wrap {
+      background: var(--white);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .brainstorm-input-wrap label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gray);
+      margin-bottom: 10px;
+    }
+    
+    .brainstorm-input-wrap textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 15px;
+      border: 2px solid var(--cream-dark);
+      font-family: inherit;
+      font-size: 0.9rem;
+      resize: vertical;
+      background: var(--cream);
+    }
+    
+    .brainstorm-input-wrap textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    
+    .brainstorm-btn {
+      width: 100%;
+      padding: 15px;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    
+    .brainstorm-btn:active {
+      background: var(--accent);
+    }
+    
+    .brainstorm-output {
+      background: var(--white);
+      padding: 20px;
+      min-height: 150px;
+    }
+    
+    .brainstorm-output h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+      color: var(--navy);
+    }
+    
+    .brainstorm-output .results {
+      font-size: 0.85rem;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+    
+    .brainstorm-output .results .idea {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--cream);
+    }
+    
+    .brainstorm-output .placeholder {
+      color: var(--gray-light);
+      font-style: italic;
+      font-size: 0.85rem;
+    }
+    
+    /* =============================================
+       WORKSHOP
+    ============================================= */
+    
+    #workshop {
+      background: var(--black);
+      color: var(--white);
+      text-align: center;
+    }
+    
+    #workshop h2 {
+      color: var(--white);
+      margin-bottom: 40px;
+    }
+    
+    .workshop-question {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.5rem, 6vw, 4rem);
+      line-height: 1.1;
+      max-width: 800px;
+      margin: 0 auto;
+      min-height: 120px;
+    }
+    
+    .workshop-prompt {
+      margin-top: 30px;
+      font-size: 0.7rem;
+      color: var(--gray);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    
+    .workshop-nav {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+    
+    .workshop-btn {
+      padding: 12px 25px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      border: 1px solid var(--gray);
+      background: transparent;
+      color: var(--white);
+    }
+    
+    .workshop-btn:active {
+      background: var(--white);
+      color: var(--black);
+    }
+    
+    .workshop-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--black);
+    }
+    
+    .workshop-counter {
+      margin-top: 20px;
+      font-size: 0.65rem;
+      color: var(--gray);
+      letter-spacing: 0.1em;
+    }
+    
+    /* =============================================
+       TALKING POINTS
+    ============================================= */
+    
+    #talking-points {
+      background: var(--cream);
+    }
+    
+    .points-list {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .point-item {
+      background: var(--white);
+      padding: 20px;
+      border-left: 3px solid var(--accent);
+    }
+    
+    .point-item .point-headline {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+    
+    .point-item p {
+      font-size: 0.8rem;
+      margin: 0;
+    }
+    
+    /* =============================================
+       ACTIONS
+    ============================================= */
+    
+    #actions {
+      background: var(--cream-dark);
+    }
+    
+    .actions-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 30px;
+    }
+    
+    .action-column {
+      background: var(--white);
+      padding: 20px;
+    }
+    
+    .action-column h3 {
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--cream-dark);
+    }
+    
+    .action-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--cream);
+      font-size: 0.8rem;
+    }
+    
+    .action-checkbox {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--gray-light);
+      border-radius: 3px;
+      flex-shrink: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .action-checkbox.checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    
+    .action-checkbox.checked::after {
+      content: '✓';
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+    
+    /* =============================================
+       FINAL
+    ============================================= */
+    
+    #final {
+      background: var(--navy);
+      color: var(--cream);
+      text-align: center;
+    }
+    
+    #final h2 {
+      color: var(--cream);
+      font-size: clamp(1.8rem, 6vw, 4rem);
+      margin-bottom: 30px;
+    }
+    
+    .final-equation {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      margin: 30px 0;
+    }
+    
+    .final-equation .term {
+      text-align: center;
+    }
+    
+    .final-equation .term .word {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--accent);
+    }
+    
+    .final-equation .term .desc {
+      font-size: 0.65rem;
+      color: var(--gray-light);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 5px;
+    }
+    
+    .final-equation .plus {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--gray);
+    }
+    
+    #final .tagline-final {
+      font-size: 0.75rem;
+      color: var(--gray-light);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-top: 40px;
+    }
+    
+    /* =============================================
+       DESKTOP OVERRIDES
+    ============================================= */
+    
+    @media (min-width: 768px) {
+      section {
+        padding: 80px 60px;
+      }
+      
+      .nav {
+        right: 30px;
+        gap: 12px;
+      }
+      
+      .nav-dot {
+        width: 12px;
+        height: 12px;
+      }
+      
+      .logo {
+        top: 30px;
+        left: 40px;
+      }
+      
+      .logo img {
+        height: 50px;
+      }
+      
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+      }
+      
+      .stat-card {
+        padding: 40px 30px;
+      }
+      
+      .stat-card .number {
+        font-size: 4rem;
+      }
+      
+      .tools-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 20px;
+      }
+      
+      .demo-cards {
+        flex-direction: row;
+        gap: 30px;
+      }
+      
+      .demo-card {
+        flex: 1;
+        padding: 40px 30px;
+      }
+      
+      .actions-grid {
+        flex-direction: row;
+      }
+      
+      .action-column {
+        flex: 1;
+      }
+      
+      .final-equation {
+        flex-direction: row;
+        gap: 40px;
+      }
+      
+      .site-preview {
+        height: calc(100vh - 280px);
+      }
+      
+      .site-external-link {
+        display: none;
+      }
+      
+      .brainstorm-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      
+      .brainstorm-input-wrap,
+      .brainstorm-output {
+        margin-bottom: 0;
+      }
+    }
+    
+    @media (min-width: 1024px) {
+      .nav-dot::after {
+        content: attr(data-label);
+        position: absolute;
+        right: 24px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--navy);
+        opacity: 0;
+        white-space: nowrap;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+      }
+      
+      .nav-dot:hover::after {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- Logo -->
+  <a href="#hero" class="logo">
+    <img src="assets/melt-logo.png" alt="MELT">
+  </a>
+  
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-dot active" data-section="hero" data-label="Start"></div>
+    <div class="nav-dot" data-section="quote" data-label="Philosophy"></div>
+    <div class="nav-dot" data-section="overview" data-label="Overview"></div>
+    <div class="nav-dot" data-section="websites" data-label="Websites"></div>
+    <div class="nav-dot" data-section="demos" data-label="Demos"></div>
+    <div class="nav-dot" data-section="toolkit" data-label="Toolkit"></div>
+    <div class="nav-dot" data-section="brainstorm" data-label="Brainstorm"></div>
+    <div class="nav-dot" data-section="workshop" data-label="Workshop"></div>
+    <div class="nav-dot" data-section="talking-points" data-label="Messages"></div>
+    <div class="nav-dot" data-section="actions" data-label="Actions"></div>
+    <div class="nav-dot" data-section="final" data-label="Close"></div>
+  </nav>
+  
+  <!-- HERO -->
+  <section id="hero">
+    <h1>AI STRATEGY</h1>
+    <p class="tagline">Creating Moments That Matter</p>
+    <p class="core-belief">"There are no great ideas without great execution."</p>
+    <p class="scroll-prompt">Scroll ↓</p>
+  </section>
+  
+  <!-- QUOTE -->
+  <section id="quote">
+    <div class="section-inner">
+      <blockquote>
+        "AI can create 100 ideas in 10 minutes.<br>
+        But it can't pull off the activation."
+      </blockquote>
+      <p class="attribution">— MELT Philosophy</p>
+    </div>
+  </section>
+  
+  <!-- OVERVIEW -->
+  <section id="overview">
+    <div class="section-inner">
+      <p class="section-label">Dashboard</p>
+      <h2>25 Years of Execution</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="number">25</div>
+          <div class="label">Years Strong</div>
+        </div>
+        <div class="stat-card">
+          <div class="number">10K+</div>
+          <div class="label">Events</div>
+        </div>
+        <div class="stat-card">
+          <div class="number">22</div>
+          <div class="label">Years w/ Coke</div>
+        </div>
+        <div class="stat-card">
+          <div class="number">18</div>
+          <div class="label">Final Fours</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- WEBSITES -->
+  <section id="websites">
+    <div class="section-inner" style="height: 100%;">
+      <p class="section-label">Compare</p>
+      <h2 style="font-size: clamp(1.5rem, 5vw, 3rem); margin-bottom: 15px;">Website Versions</h2>
+      <div class="site-tabs">
+        <div class="site-tab active" data-url="https://meltatl.com/" data-name="Current">Current</div>
+        <div class="site-tab" data-url="https://melt-v1.netlify.app/" data-name="V1">V1</div>
+        <div class="site-tab" data-url="https://melt-v2.netlify.app/" data-name="V2">V2 ★</div>
+        <div class="site-tab" data-url="https://melt-capesite.netlify.app/" data-name="Capes">Capes</div>
+      </div>
+      <div class="site-preview">
+        <iframe src="https://meltatl.com/" title="MELT Website" id="site-iframe"></iframe>
+      </div>
+      <a href="https://meltatl.com/" target="_blank" class="site-external-link" id="mobile-site-link">Open in New Tab →</a>
+    </div>
+  </section>
+  
+  <!-- DEMOS -->
+  <section id="demos">
+    <div class="section-inner">
+      <p class="section-label">Strategy</p>
+      <h2>Demo Options</h2>
+      <div class="demo-cards">
+        <div class="demo-card" onclick="openModal('speed')">
+          <div class="card-header">
+            <div class="card-num">01</div>
+            <h3>Speed Round</h3>
+          </div>
+          <p class="card-desc">Raw speed, undeniable impact. Timer-based demonstration.</p>
+          <p class="tap-hint">Tap for full details →</p>
+        </div>
+        <div class="demo-card recommended" onclick="openModal('synthesizer')">
+          <div class="card-header">
+            <div class="card-num">02</div>
+            <h3>Strategy Synthesizer</h3>
+          </div>
+          <p class="card-desc">Turn chaos into clarity. Feed messy notes, get organized output.</p>
+          <p class="tap-hint">Tap for full details →</p>
+        </div>
+        <div class="demo-card" onclick="openModal('campaign')">
+          <div class="card-header">
+            <div class="card-num">03</div>
+            <h3>Campaign Machine</h3>
+          </div>
+          <p class="card-desc">End-to-end campaign concepting in real-time.</p>
+          <p class="tap-hint">Tap for full details →</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- TOOLKIT -->
+  <section id="toolkit">
+    <div class="section-inner">
+      <p class="section-label" style="color: var(--gray-light);">Tools</p>
+      <h2>AI Toolkit</h2>
+      <div class="tools-grid">
+        <div class="tool-card">
+          <div class="name">Claude Team</div>
+          <div class="price">$25/seat</div>
+        </div>
+        <div class="tool-card">
+          <div class="name">Claude Max</div>
+          <div class="price">$100-200</div>
+        </div>
+        <div class="tool-card">
+          <div class="name">Midjourney</div>
+          <div class="price">$60/mo</div>
+        </div>
+        <div class="tool-card">
+          <div class="name">Artlist Max</div>
+          <div class="price">$40/mo</div>
+        </div>
+        <div class="tool-card">
+          <div class="name">Runway Pro</div>
+          <div class="price">$28/mo</div>
+        </div>
+      </div>
+      <div class="budget-box">
+        <div class="amount">$325/mo</div>
+        <div class="period">Bill Back to Projects</div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- BRAINSTORM -->
+  <section id="brainstorm">
+    <div class="section-inner">
+      <p class="section-label">Interactive</p>
+      <h2>AI Brainstorm</h2>
+      <div class="brainstorm-container">
+        <div class="brainstorm-input-wrap">
+          <label>What do you want to brainstorm?</label>
+          <textarea id="brainstorm-input" placeholder="Example: We need 5 tagline options for Coca-Cola's Final Four activation that capture the energy of March Madness..."></textarea>
+          <button class="brainstorm-btn" onclick="runBrainstorm()">Generate Ideas ⚡</button>
+        </div>
+        <div class="brainstorm-output">
+          <h4>AI Output</h4>
+          <div class="results" id="brainstorm-results">
+            <p class="placeholder">Enter a prompt and tap "Generate Ideas" to see AI brainstorming in action.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- WORKSHOP -->
+  <section id="workshop">
+    <div class="section-inner">
+      <p class="section-label" style="color: var(--gray);">Team Exercise</p>
+      <h2>Think Different</h2>
+      <div class="workshop-question" id="workshop-q">
+        What if your biggest competitor disappeared tomorrow?
+      </div>
+      <p class="workshop-prompt">Discuss for 2 minutes</p>
+      <div class="workshop-nav">
+        <button class="workshop-btn" onclick="prevQuestion()">← Prev</button>
+        <button class="workshop-btn primary" onclick="nextQuestion()">Next →</button>
+      </div>
+      <p class="workshop-counter"><span id="q-current">1</span> / <span id="q-total">5</span></p>
+    </div>
+  </section>
+  
+  <!-- TALKING POINTS -->
+  <section id="talking-points">
+    <div class="section-inner">
+      <p class="section-label">Key Messages</p>
+      <h2>Talking Points</h2>
+      <div class="points-list">
+        <div class="point-item">
+          <div class="point-headline">"AI is a multiplier, not a replacement"</div>
+          <p>Shows speed, but humans still drive strategy and execution.</p>
+        </div>
+        <div class="point-item">
+          <div class="point-headline">"The $325/month stack"</div>
+          <p>Claude + Midjourney + Artlist + Runway covers 90% of daily needs.</p>
+        </div>
+        <div class="point-item">
+          <div class="point-headline">"The real power is in workflows"</div>
+          <p>Connect tools together, build AI assistants that know MELT's brand.</p>
+        </div>
+        <div class="point-item">
+          <div class="point-headline">"Experiential is ripe for AI"</div>
+          <p>AI photo booths, real-time personalization, content gen during events.</p>
+        </div>
+        <div class="point-item">
+          <div class="point-headline">"First movers win"</div>
+          <p>Most agencies aren't using AI well yet. This is the competitive advantage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- ACTIONS -->
+  <section id="actions">
+    <div class="section-inner">
+      <p class="section-label">Next Steps</p>
+      <h2>Action Items</h2>
+      <div class="actions-grid">
+        <div class="action-column">
+          <h3>Chris (AI Demo)</h3>
+          <div class="action-item">
+            <div class="action-checkbox" onclick="this.classList.toggle('checked')"></div>
+            <span>Prepare demo of AI tools</span>
+          </div>
+          <div class="action-item">
+            <div class="action-checkbox" onclick="this.classList.toggle('checked')"></div>
+            <span>Show how MELT could use AI</span>
+          </div>
+          <div class="action-item">
+            <div class="action-checkbox" onclick="this.classList.toggle('checked')"></div>
+            <span>Document caveats & limitations</span>
+          </div>
+        </div>
+        <div class="action-column">
+          <h3>Cara (Social)</h3>
+          <div class="action-item">
+            <div class="action-checkbox" onclick="this.classList.toggle('checked')"></div>
+            <span>Post 2025 recap to LinkedIn</span>
+          </div>
+          <div class="action-item">
+            <div class="action-checkbox" onclick="this.classList.toggle('checked')"></div>
+            <span>Set up paid amplification ($250)</span>
+          </div>
+          <div class="action-item">
+            <div class="action-checkbox" onclick="this.classList.toggle('checked')"></div>
+            <span>Prep Monday eblast</span>
+          </div>
+        </div>
+        <div class="action-column">
+          <h3>Everyone</h3>
+          <div class="action-item">
+            <div class="action-checkbox" onclick="this.classList.toggle('checked')"></div>
+            <span>Remove MELT 25 branding</span>
+          </div>
+          <div class="action-item">
+            <div class="action-checkbox" onclick="this.classList.toggle('checked')"></div>
+            <span>Update website messaging</span>
+          </div>
+          <div class="action-item">
+            <div class="action-checkbox" onclick="this.classList.toggle('checked')"></div>
+            <span>Done by end of week</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- FINAL -->
+  <section id="final">
+    <div class="section-inner">
+      <h2>Ready for Something Unforgettable?</h2>
+      <div class="final-equation">
+        <div class="term">
+          <div class="word">AI</div>
+          <div class="desc">Creates Ideas</div>
+        </div>
+        <div class="plus">+</div>
+        <div class="term">
+          <div class="word">MELT</div>
+          <div class="desc">Makes It Happen</div>
+        </div>
+      </div>
+      <p class="tagline-final">Creating Moments That Matter · MELT Strong</p>
+    </div>
+  </section>
+  
+  <!-- MODALS -->
+  <div class="modal-overlay" id="modal-speed" onclick="closeModal('speed')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>The Speed Round</h3>
+        <p class="subtitle">Demo Option 01</p>
+        <button class="modal-close" onclick="closeModal('speed')">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section">
+          <h4><span class="icon">⚡</span> The Concept</h4>
+          <p>Show raw speed. Same task, AI vs traditional. The stopwatch doesn't lie.</p>
+        </div>
+        <div class="modal-section">
+          <h4><span class="icon">📋</span> Demo Flow</h4>
+          <ul>
+            <li><strong>Setup:</strong> Present a real brief from last week (something the team recognizes)</li>
+            <li><strong>Timer starts:</strong> AI generates 10 tagline options in 15 seconds</li>
+            <li><strong>Compare:</strong> "This normally takes an hour in a brainstorm"</li>
+            <li><strong>Refinement:</strong> Pick best 3, ask AI to iterate in 30 seconds</li>
+            <li><strong>Output:</strong> Polished options ready for client review</li>
+          </ul>
+        </div>
+        <div class="modal-section">
+          <h4><span class="icon">🎯</span> What You Need</h4>
+          <ul>
+            <li>A recent real brief (ask David for one)</li>
+            <li>ChatGPT or Claude open and ready</li>
+            <li>Stopwatch app visible on screen</li>
+            <li>Practice run beforehand</li>
+          </ul>
+        </div>
+        <div class="modal-section">
+          <h4><span class="icon">💬</span> What to Say</h4>
+          <div class="highlight">
+            "I'm going to show you something. This is a brief we got last week. Watch this..." [Start timer] "10 tagline options in 15 seconds. Now, how long did our last brainstorm take?"
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span class="risk-badge low">Low Risk</span>
+        <span style="font-size: 0.75rem; color: var(--gray);">Simple, reliable, impressive</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="modal-overlay" id="modal-synthesizer" onclick="closeModal('synthesizer')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>The Strategy Synthesizer</h3>
+        <p class="subtitle">Demo Option 02 — Recommended</p>
+        <button class="modal-close" onclick="closeModal('synthesizer')">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section">
+          <h4><span class="icon">🧠</span> The Concept</h4>
+          <p>Turn chaos into clarity. Feed messy input (notes, screenshots, transcripts), get organized strategic output. Shows AI as a thought partner, not just a content farm.</p>
+        </div>
+        <div class="modal-section">
+          <h4><span class="icon">📋</span> Demo Flow</h4>
+          <ul>
+            <li><strong>Setup:</strong> Show a wall of CEO notes/screenshots (the 84 files we transcribed)</li>
+            <li><strong>The Problem:</strong> "This is what we started with. Chaos."</li>
+            <li><strong>AI Processing:</strong> Feed to Claude, ask it to extract themes, conflicts, decisions</li>
+            <li><strong>Output:</strong> Clean strategic framework in 2 minutes</li>
+            <li><strong>Bonus:</strong> Generate presentation outline from the framework</li>
+          </ul>
+        </div>
+        <div class="modal-section">
+          <h4><span class="icon">🎯</span> What You Need</h4>
+          <ul>
+            <li>The CEO transcript file (already created)</li>
+            <li>Claude with the transcript loaded</li>
+            <li>Before/after comparison ready</li>
+            <li>Printed copy of the "chaos" vs "clarity"</li>
+          </ul>
+        </div>
+        <div class="modal-section">
+          <h4><span class="icon">💬</span> What to Say</h4>
+          <div class="highlight">
+            "Agencies drown in decks and notes. Here's what we got from Vince — 84 screenshots of conversations. [Show mess] Now watch what happens when we feed this to AI... [Show clean output] Two minutes. Done."
+          </div>
+        </div>
+        <div class="modal-section">
+          <h4><span class="icon">✅</span> Why This One?</h4>
+          <ul>
+            <li>You already have the content</li>
+            <li>Most "wow" for strategists like Vince</li>
+            <li>Directly relevant to the brand work</li>
+            <li>Shows AI as thought partner</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span class="risk-badge medium">Medium Risk</span>
+        <span style="font-size: 0.75rem; color: var(--gray);">High impact, depends on input quality</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="modal-overlay" id="modal-campaign" onclick="closeModal('campaign')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>The Campaign Machine</h3>
+        <p class="subtitle">Demo Option 03</p>
+        <button class="modal-close" onclick="closeModal('campaign')">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section">
+          <h4><span class="icon">🎨</span> The Concept</h4>
+          <p>End-to-end campaign concepting in real-time. From one sentence brief to full activation plan, social content, and pitch deck outline.</p>
+        </div>
+        <div class="modal-section">
+          <h4><span class="icon">📋</span> Demo Flow</h4>
+          <ul>
+            <li><strong>Start:</strong> "Coca-Cola wants to activate at Final Four"</li>
+            <li><strong>Step 1:</strong> AI generates 5 experience concepts (1 min)</li>
+            <li><strong>Step 2:</strong> Pick one, AI expands into full activation plan</li>
+            <li><strong>Step 3:</strong> AI drafts social content for the activation</li>
+            <li><strong>Step 4:</strong> AI creates presentation outline to pitch client</li>
+          </ul>
+        </div>
+        <div class="modal-section">
+          <h4><span class="icon">🎯</span> What You Need</h4>
+          <ul>
+            <li>ChatGPT/Claude ready to go</li>
+            <li>Midjourney for visual concepts (optional)</li>
+            <li>A relevant brief (Coke, Final Four, etc.)</li>
+            <li>Comfort improvising on the fly</li>
+          </ul>
+        </div>
+        <div class="modal-section">
+          <h4><span class="icon">💬</span> What to Say</h4>
+          <div class="highlight">
+            "Let's build a campaign right now. Give me a product and an event... [Audience picks] Watch this full workflow: concept, activation plan, social content, pitch outline. All in under 5 minutes."
+          </div>
+        </div>
+        <div class="modal-section">
+          <h4><span class="icon">⚠️</span> The Risk</h4>
+          <p>More moving parts = more chances for something to go weird. But if it works, it's the most impressive. Best for confident presenters.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span class="risk-badge high">Higher Risk</span>
+        <span style="font-size: 0.75rem; color: var(--gray);">Most impressive, but more moving parts</span>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    // =============================================
+    // GSAP
+    // =============================================
+    
+    gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+    
+    // =============================================
+    // NAVIGATION
+    // =============================================
+    
+    const navDots = document.querySelectorAll('.nav-dot');
+    const sections = document.querySelectorAll('section');
+    
+    navDots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const target = document.getElementById(dot.dataset.section);
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navDots.forEach(dot => dot.classList.remove('active'));
+          const activeDot = document.querySelector(`.nav-dot[data-section="${entry.target.id}"]`);
+          if (activeDot) activeDot.classList.add('active');
+        }
+      });
+    }, { threshold: 0.5 });
+    
+    sections.forEach(section => observer.observe(section));
+    
+    // =============================================
+    // WEBSITE TABS
+    // =============================================
+    
+    const siteTabs = document.querySelectorAll('.site-tab');
+    const siteIframe = document.getElementById('site-iframe');
+    const mobileSiteLink = document.getElementById('mobile-site-link');
+    
+    siteTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        siteTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const url = tab.dataset.url;
+        siteIframe.src = url;
+        mobileSiteLink.href = url;
+      });
+    });
+    
+    // =============================================
+    // MODALS
+    // =============================================
+    
+    function openModal(id) {
+      const modal = document.getElementById(`modal-${id}`);
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+    
+    function closeModal(id) {
+      const modal = document.getElementById(`modal-${id}`);
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+    
+    function closeAllModals() {
+      document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+      document.body.style.overflow = '';
+    }
+    
+    // Close on escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllModals();
+    });
+    
+    // Better touch support for modals
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      // Close when tapping overlay background
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeAllModals();
+      });
+      overlay.addEventListener('touchend', (e) => {
+        if (e.target === overlay) {
+          e.preventDefault();
+          closeAllModals();
+        }
+      });
+    });
+    
+    // Close button touch support
+    document.querySelectorAll('.modal-close').forEach(btn => {
+      btn.addEventListener('touchend', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        closeAllModals();
+      });
+    });
+    
+    // =============================================
+    // WORKSHOP
+    // =============================================
+    
+    const questions = [
+      "What if your biggest competitor disappeared tomorrow?",
+      "What would a 25-year-old CMO do differently than you?",
+      "If AI handles 80% of creative, what's MELT's real value?",
+      "What's the one thing you wish you could stop doing?",
+      "Where are you leaving money on the table?"
+    ];
+    
+    let currentQ = 0;
+    const qEl = document.getElementById('workshop-q');
+    const qCurrent = document.getElementById('q-current');
+    const qTotal = document.getElementById('q-total');
+    
+    qTotal.textContent = questions.length;
+    
+    function showQuestion(index) {
+      qEl.style.opacity = 0;
+      setTimeout(() => {
+        qEl.textContent = questions[index];
+        qCurrent.textContent = index + 1;
+        qEl.style.opacity = 1;
+      }, 200);
+    }
+    
+    function nextQuestion() {
+      currentQ = (currentQ + 1) % questions.length;
+      showQuestion(currentQ);
+    }
+    
+    function prevQuestion() {
+      currentQ = (currentQ - 1 + questions.length) % questions.length;
+      showQuestion(currentQ);
+    }
+    
+    // =============================================
+    // BRAINSTORM (Demo/Placeholder)
+    // =============================================
+    
+    function runBrainstorm() {
+      const input = document.getElementById('brainstorm-input').value;
+      const results = document.getElementById('brainstorm-results');
+      
+      if (!input.trim()) {
+        results.innerHTML = '<p class="placeholder">Please enter a prompt first.</p>';
+        return;
+      }
+      
+      results.innerHTML = '<p style="color: var(--accent);">⚡ Generating ideas...</p>';
+      
+      // Simulated AI response for demo purposes
+      setTimeout(() => {
+        const sampleIdeas = [
+          "💡 <strong>Idea 1:</strong> Focus on the emotional journey — what transformation does the audience experience?",
+          "💡 <strong>Idea 2:</strong> Leverage MELT's 25-year legacy as the anchor for credibility",
+          "💡 <strong>Idea 3:</strong> Create an interactive moment that lives beyond the event",
+          "💡 <strong>Idea 4:</strong> Partner with local influencers who embody the brand values",
+          "💡 <strong>Idea 5:</strong> Build a 'before/during/after' content strategy around the activation"
+        ];
+        
+        results.innerHTML = sampleIdeas.map(idea => `<div class="idea">${idea}</div>`).join('');
+      }, 1500);
+    }
+  </script>
+</body>
+</html>
